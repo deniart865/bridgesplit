@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BridgeSplit — one remittance, split atomically on Stellar</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;background:#0b1020;color:#eef}input{width:5rem;padding:.4rem;border-radius:.4rem;border:1px solid #445;background:#141a33;color:#eef}button{padding:.6rem 1.2rem;border:0;border-radius:.6rem;background:#5b8cff;color:#fff;font-weight:600;cursor:pointer}.card{background:#141a33;border-radius:1rem;padding:1.2rem;margin:1rem 0}code{word-break:break-all;color:#9fd}</style></head>
+<body><h1>BridgeSplit</h1>
+<p>Indonesian migrant workers send money home, then family spending, savings and debt compete for the same transfer. BridgeSplit sends <b>one</b> Stellar transaction with three payment operations — needs, savings, debt — so the split is atomic: all three land, or none do.</p>
+<div class="card">
+<label>Total (XLM testnet / USDC mainnet) <input id="total" type="number" value="100"></label><br><br>
+<label>Family needs % <input id="p1" type="number" value="60"></label>
+<label>Savings % <input id="p2" type="number" value="25"></label>
+<label>Debt % <input id="p3" type="number" value="15"></label><br><br>
+<button id="go">Preview split</button>
+<p id="out"></p></div>
+<p>Proof on Stellar testnet: run <code>node demo.mjs</code> — it funds demo accounts via Friendbot and submits the real 3-operation split transaction, printing the explorer link.</p>
+<script>
+document.getElementById('go').onclick=()=>{
+ const t=+total.value,p=[+p1.value,+p2.value,+p3.value],s=p.reduce((a,b)=>a+b,0);
+ out.textContent = s!==100 ? `Percents must sum to 100 (now ${s}).` :
+  `Needs ${(t*p[0]/100).toFixed(2)} · Savings ${(t*p[1]/100).toFixed(2)} · Debt ${(t*p[2]/100).toFixed(2)} — sent as 3 payment operations in 1 atomic Stellar transaction.`;
+};
+</script></body></html>
